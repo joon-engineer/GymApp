@@ -18,6 +18,7 @@ public class GymApp extends javax.swing.JFrame {
     public GymApp() {
         initComponents();
         this.setLocationRelativeTo(null);
+        setTitle("Gym App");
         dtm = new DefaultTableModel();
         Table_show.setModel(dtm);
         
@@ -56,7 +57,6 @@ public class GymApp extends javax.swing.JFrame {
         Table_show = new javax.swing.JTable();
         delete_act = new javax.swing.JButton();
         jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         jScrollPane4 = new javax.swing.JScrollPane();
         age_text = new javax.swing.JTextArea();
@@ -133,6 +133,11 @@ public class GymApp extends javax.swing.JFrame {
                 "Name", "Gender", "Training", "Subscription"
             }
         ));
+        Table_show.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                Table_showMouseClicked(evt);
+            }
+        });
         jScrollPane2.setViewportView(Table_show);
 
         delete_act.setBackground(new java.awt.Color(255, 255, 255));
@@ -154,17 +159,6 @@ public class GymApp extends javax.swing.JFrame {
         jButton2.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 add_btn(evt);
-            }
-        });
-
-        jButton3.setBackground(new java.awt.Color(255, 255, 255));
-        jButton3.setFont(new java.awt.Font("Dialog", 1, 14)); // NOI18N
-        jButton3.setForeground(new java.awt.Color(255, 51, 51));
-        jButton3.setText("Edit");
-        jButton3.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
-        jButton3.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                edit_Acttion(evt);
             }
         });
 
@@ -191,8 +185,7 @@ public class GymApp extends javax.swing.JFrame {
                         .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(delete_act, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel2Layout.createSequentialGroup()
                         .addComponent(jLabel4)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -246,8 +239,7 @@ public class GymApp extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(delete_act, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap())
         );
 
@@ -297,11 +289,6 @@ public class GymApp extends javax.swing.JFrame {
         Table_show.setModel((TableModel) dtm);
     }//GEN-LAST:event_add_btn
 
-    private void edit_Acttion(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_edit_Acttion
-        // TODO add your handling code here:
-        
-    }//GEN-LAST:event_edit_Acttion
-
     private void delete_action(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_delete_action
         // TODO add your handling code here:
         DefaultTableModel model =(DefaultTableModel) Table_show.getModel();
@@ -314,6 +301,18 @@ public class GymApp extends javax.swing.JFrame {
         }
         
     }//GEN-LAST:event_delete_action
+
+    private void Table_showMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_Table_showMouseClicked
+       /* // TODO add your handling code here:
+        int selectedRow=Table_show.getSelectedRow();
+        DefaultTableModel model =(DefaultTableModel)Table_show.getModel();
+        name_text.setText(model.getValueAt(selectedRow, 0).toString());
+        age_text.setText(model.getValueAt(selectedRow, 1).toString());
+        male_rdt.setText(model.getValueAt(selectedRow, 2).toString());
+        sub_select.setText(model.getValueAt(selectedRow, 0).toString());
+        Training_select.setText(model.getValueAt(selectedRow, 0).toString());*/
+        
+    }//GEN-LAST:event_Table_showMouseClicked
 
     /**
      * @param args the command line arguments
@@ -358,7 +357,6 @@ public class GymApp extends javax.swing.JFrame {
     private javax.swing.JButton delete_act;
     private javax.swing.JRadioButton female_rdt;
     private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
